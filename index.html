@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BTC 매매일지">
+    <meta name="description" content="비트코인 매매 기록 및 수익률 분석 앱">
+    <title>비트코인 매매일지</title>
+    
+    <!-- 파비콘 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23d4af37'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='%23000'>₿</text></svg>">
+    
+    <!-- iOS 아이콘 -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23000'/><circle cx='90' cy='90' r='60' fill='%23d4af37'/><text x='90' y='110' font-size='70' text-anchor='middle' fill='%23000' font-weight='bold'>₿</text></svg>">
+    
+    <!-- PWA 매니페스트 -->
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8%20%EB%A7%A4%EB%A7%A4%EC%9D%BC%EC%A7%80%22%2C%22short_name%22%3A%22BTC%20%EC%9D%BC%EC%A7%80%22%2C%22description%22%3A%22%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8%20%EB%A7%A4%EB%A7%A4%20%EA%B8%B0%EB%A1%9D%20%EB%B0%8F%20%EC%88%98%EC%9D%B5%EB%A5%A0%20%EB%B6%84%EC%84%9D%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23d4af37%22%2C%22categories%22%3A%5B%22finance%22%2C%22productivity%22%5D%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27%2523000%27%2F%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2765%27%20fill%3D%27%2523d4af37%27%2F%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2775%27%20text-anchor%3D%27middle%27%20fill%3D%27%2523000%27%20font-weight%3D%27bold%27%3E%E2%82%BF%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%2523000%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27170%27%20fill%3D%27%2523d4af37%27%2F%3E%3Ctext%20x%3D%27256%27%20y%3D%27320%27%20font-size%3D%27200%27%20text-anchor%3D%27middle%27%20fill%3D%27%2523000%27%20font-weight%3D%27bold%27%3E%E2%82%BF%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            max-width: 100%;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #d4af37;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .reset-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 4px 8px;
+            background: #1a1a1a;
+            color: #999;
+            border: 2px solid #666;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: bold;
+        }
+        
+        .reset-btn:active {
+            background: #ff0000;
+            color: #fff;
+            border-color: #ff0000;
+        }
+        
+        .bitcoin-icon {
+            font-size: 22px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        
+        .btn {
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #000;
+            border: 2px solid #d4af37;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        
+        .year-selector {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .year-btn {
+            padding: 4px 10px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #666;
+            cursor: pointer;
+            font-size: 10px;
+        }
+        
+        .year-btn.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        
+        .stats-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card {
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            padding: 6px;
+            text-align: center;
+        }
+        
+        .stat-card-split {
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            padding: 6px;
+            text-align: center;
+        }
+        
+        .stat-card-rate {
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            padding: 6px;
+            text-align: center;
+        }
+        
+        .stat-card.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .stat-card:not(.full-width) {
+            grid-column: span 2;
+        }
+        
+        .stat-label {
+            font-size: 9px;
+            color: #d4af37;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+        
+        .stat-value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        
+        .stat-value.negative {
+            color: #ff0000;
+        }
+        
+        .stat-value.neutral {
+            color: #fff;
+        }
+        
+        .stat-sub {
+            font-size: 8px;
+            color: #fff;
+            margin-top: 2px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 6px;
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+        }
+        
+        .calendar-nav button {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        .calendar-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        .calendar {
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            padding: 5px;
+            margin-bottom: 0;
+        }
+        
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 4px;
+        }
+        
+        .day-name {
+            text-align: center;
+            font-weight: bold;
+            padding: 3px 1px;
+            color: #999;
+            font-size: 8px;
+        }
+        
+        .day-name.sunday {
+            color: #d4af37;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+        
+        .calendar-day {
+            min-height: 56px;
+            border: 1px solid #333;
+            padding: 3px 2px;
+            cursor: pointer;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+        
+        .calendar-day.today {
+            border: 2px solid #d4af37;
+        }
+        
+        .calendar-day.has-trade {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        .calendar-day.has-trade.loss {
+            background: #ff0000;
+            color: #fff;
+        }
+        
+        .day-number {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 2px;
+            align-self: flex-start;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .day-indicator {
+            font-size: 8px;
+            text-align: center;
+            line-height: 1.2;
+            width: 100%;
+            margin-top: 1px;
+            font-weight: bold;
+        }
+        
+        .day-profit {
+            font-size: 8px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            width: 100%;
+            margin-top: 1px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .modal-content {
+            background: #000;
+            border: 3px solid #d4af37;
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 500px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #d4af37;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        .close-btn {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #d4af37;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            color: #fff;
+            font-size: 15px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .button-group button {
+            flex: 1;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background: #d4af37;
+            color: #000;
+            border: 2px solid #d4af37;
+        }
+        
+        .btn-cancel {
+            background: #000;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .detail-item {
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+        }
+        
+        .detail-label {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        .detail-value.large {
+            font-size: 20px;
+        }
+        
+        .detail-value.negative {
+            color: #666;
+        }
+        
+        .delete-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #000;
+            color: #d4af37;
+            border: 2px solid #666;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .bottom-controls {
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 2px solid #d4af37;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .bottom-btn {
+            padding: 6px 3px;
+            background: #1a1a1a;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .bottom-btn:active {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .bottom-btn.danger {
+            border-color: #666;
+            color: #999;
+        }
+
+        .bottom-btn.danger:active {
+            background: #ff0000;
+            color: #fff;
+            border-color: #ff0000;
+        }
+
+        .bottom-icon {
+            font-size: 13px;
+        }
+
+        .rate-chart-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: #0a0a0a;
+            border-radius: 4px;
+        }
+        
+        .rate-chart-date {
+            font-size: 10px;
+            color: #999;
+            min-width: 60px;
+            text-align: right;
+        }
+        
+        .rate-chart-bar-container {
+            flex: 1;
+            height: 24px;
+            background: #1a1a1a;
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rate-chart-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .rate-chart-bar.positive {
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+        }
+        
+        .rate-chart-bar.negative {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+        }
+        
+        .rate-chart-value {
+            font-size: 10px;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: right;
+        }
+        
+        .rate-chart-value.positive {
+            color: #00ff00;
+        }
+        
+        .rate-chart-value.negative {
+            color: #ff0000;
+        }
+
+        .month-filter-btn {
+            padding: 4px 10px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #666;
+            cursor: pointer;
+            font-size: 10px;
+            border-radius: 3px;
+        }
+        
+        .month-filter-btn.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .month-filter-btn:hover {
+            border-color: #d4af37;
+        }
+
+        .install-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #000;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 -2px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .install-banner button {
+            margin: 0 5px;
+            padding: 8px 16px;
+            border: 2px solid #000;
+            background: #000;
+            color: #d4af37;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .install-banner button:active {
+            background: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="reset-btn" onclick="resetAllData()">🗑️ 초기화</button>
+        <h1><span class="bitcoin-icon">₿</span>비트코인 매매일지</h1>
+        <div class="controls">
+            <button class="btn" onclick="openAddModal()">+ 거래 추가</button>
+        </div>
+        <div class="year-selector" id="yearSelector"></div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card full-width">
+            <div class="stat-label">현재 총 시드</div>
+            <div class="stat-value neutral" id="currentSeed">₩0</div>
+            <div class="stat-sub" id="currentSeedUSD">($ 0)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">총 수익금</div>
+            <div class="stat-value" id="totalProfit">₩0</div>
+            <div class="stat-sub" id="totalProfitUSD">($ 0)</div>
+        </div>
+        <div class="stat-card-split">
+            <div class="stat-label">매매 횟수</div>
+            <div class="stat-value neutral" id="totalTrades">0건</div>
+            <div class="stat-sub" id="monthTrades">(이번달 0건)</div>
+        </div>
+        <div class="stat-card-split">
+            <div class="stat-label">승률</div>
+            <div class="stat-value neutral" id="winRate">0%</div>
+            <div class="stat-sub" id="winRateSub">(0승 0패)</div>
+        </div>
+    </div>
+
+    <div class="calendar-nav">
+        <button onclick="previousMonth()">◀ 이전</button>
+        <div class="calendar-title" id="calendarTitle">2026년 2월</div>
+        <button onclick="nextMonth()">다음 ▶</button>
+    </div>
+
+    <div class="calendar">
+        <div class="calendar-header">
+            <div class="day-name sunday">일</div>
+            <div class="day-name">월</div>
+            <div class="day-name">화</div>
+            <div class="day-name">수</div>
+            <div class="day-name">목</div>
+            <div class="day-name">금</div>
+            <div class="day-name">토</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="bottom-controls">
+        <button class="bottom-btn" onclick="showProfitRate()">
+            <span class="bottom-icon">📊</span>
+            <span>수익률</span>
+        </button>
+        <button class="bottom-btn" onclick="backupData()">
+            <span class="bottom-icon">💾</span>
+            <span>백업</span>
+        </button>
+        <button class="bottom-btn" onclick="restoreData()">
+            <span class="bottom-icon">📂</span>
+            <span>복구</span>
+        </button>
+        <button class="bottom-btn" onclick="restoreAutoBackup()">
+            <span class="bottom-icon">⚡</span>
+            <span>자동복구</span>
+        </button>
+    </div>
+
+    <!-- Install Banner -->
+    <div id="installBanner" class="install-banner">
+        <div style="margin-bottom: 8px;">📱 이 앱을 홈 화면에 추가하세요!</div>
+        <div style="font-size: 10px; margin-bottom: 8px; opacity: 0.9;">오프라인 사용 가능 • 빠른 실행 • 앱처럼 작동</div>
+        <button onclick="showInstallInstructions()">📖 설치 방법</button>
+        <button onclick="closeInstallBanner()">나중에</button>
+    </div>
+
+    <!-- Profit Rate Modal -->
+    <div id="rateModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title">📊 수익률 현황</div>
+                <button class="close-btn" onclick="closeRateModal()">✕</button>
+            </div>
+            
+            <!-- 수치 표시 -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px;">
+                <div class="detail-item">
+                    <div class="detail-label">연 누적 수익률</div>
+                    <div class="detail-value large" id="modalYearRate">0%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">월 누적 수익률</div>
+                    <div class="detail-value large" id="modalMonthRate">0%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">승률</div>
+                    <div class="detail-value large" id="modalWinRate">0%</div>
+                </div>
+            </div>
+            
+            <!-- 차트 영역 -->
+            <div style="background: #1a1a1a; padding: 15px; border: 2px solid #d4af37;">
+                <!-- 월 필터 버튼 -->
+                <div style="display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; flex-wrap: wrap;" id="monthFilterButtons">
+                    <!-- 월 버튼들이 여기에 동적으로 생성됩니다 -->
+                </div>
+                
+                <div style="font-size: 12px; color: #d4af37; margin-bottom: 10px; text-align: center; font-weight: bold;">
+                    일별 수익률 (%)
+                </div>
+                <div id="rateChartContainer" style="max-height: 50vh; overflow-y: auto; padding: 5px;">
+                    <!-- 바 차트가 여기에 동적으로 생성됩니다 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">새 거래 추가</div>
+                <button class="close-btn" onclick="closeAddModal()">✕</button>
+            </div>
+            <form id="addForm">
+                <div class="form-group">
+                    <label>날짜</label>
+                    <input type="date" id="addDate" required>
+                </div>
+                <div class="form-group">
+                    <label>시작 시드 (USD)</label>
+                    <input type="number" step="0.01" id="addStartSeed" placeholder="100" required>
+                </div>
+                <div class="form-group">
+                    <label>마감 시드 (USD)</label>
+                    <input type="number" step="0.01" id="addEndSeed" placeholder="102.5" required>
+                </div>
+                <div class="form-group">
+                    <label>당일 환율 (KRW)</label>
+                    <input type="number" step="0.01" id="addExchange" placeholder="1450" required>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">추가</button>
+                    <button type="button" class="btn-cancel" onclick="closeAddModal()">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="detailDate">2026-02-14</div>
+                <button class="close-btn" onclick="closeDetailModal()">✕</button>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">시작 시드</div>
+                    <div class="detail-value" id="detailStartSeed">$0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">마감 시드</div>
+                    <div class="detail-value" id="detailEndSeed">$0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">총 시드 (KRW)</div>
+                    <div class="detail-value" id="detailTotalSeed">₩0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">당일 환율</div>
+                    <div class="detail-value" id="detailExchange">₩0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">수익금</div>
+                    <div class="detail-value large" id="detailProfit">₩0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">수익률</div>
+                    <div class="detail-value large" id="detailRate">0%</div>
+                </div>
+            </div>
+            <button class="delete-btn" style="background: #d4af37; color: #000; border-color: #d4af37; margin-bottom: 10px;" onclick="editCurrentTrade()">거래 수정</button>
+            <button class="delete-btn" onclick="deleteCurrentTrade()">거래 삭제</button>
+        </div>
+    </div>
+
+    <script>
+        let currentYear = new Date().getFullYear();
+        let currentMonth = new Date().getMonth();
+        let allTrades = {};
+        let selectedTradeId = null;
+        let autoBackupEnabled = true;
+        let deferredPrompt;
+
+        // PWA 설치 기능
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallBanner();
+        });
+
+        function showInstallBanner() {
+            const banner = document.getElementById('installBanner');
+            const bannerShown = localStorage.getItem('installBannerShown');
+            
+            // standalone 모드(이미 설치됨)가 아니면 배너 표시
+            if (!bannerShown && !window.matchMedia('(display-mode: standalone)').matches) {
+                banner.style.display = 'block';
+            }
+        }
+        
+        // 페이지 로드 후 3초 뒤에 배너 표시 (로컬 파일용)
+        setTimeout(() => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                                window.navigator.standalone || 
+                                document.referrer.includes('android-app://');
+            
+            if (!isStandalone && !localStorage.getItem('installBannerShown')) {
+                showInstallBanner();
+            }
+        }, 3000);
+
+        function closeInstallBanner() {
+            document.getElementById('installBanner').style.display = 'none';
+            localStorage.setItem('installBannerShown', 'true');
+        }
+
+        function showInstallInstructions() {
+            const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+            
+            let instructions = '';
+            
+            if (isIOS) {
+                instructions = '📱 iPhone/iPad 앱 설치 방법\n\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n' +
+                    '1️⃣ 화면 하단 공유 버튼 탭\n' +
+                    '   (Safari: ▢↑ 아이콘)\n\n' +
+                    '2️⃣ 스크롤해서 아래로 내리면\n' +
+                    '   "홈 화면에 추가" 찾기\n\n' +
+                    '3️⃣ "추가" 버튼 탭\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n\n' +
+                    '✅ 완료! 홈 화면에서\n' +
+                    '   "BTC 매매일지" 앱 찾기\n\n' +
+                    '💡 앱처럼 전체화면으로 실행됩니다!\n' +
+                    '💡 오프라인에서도 작동합니다!';
+            } else if (isAndroid) {
+                instructions = '📱 안드로이드 앱 설치 방법\n\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n' +
+                    '【방법 1 - 자동 설치】\n' +
+                    '1️⃣ 화면 하단에 나타나는\n' +
+                    '   "앱 설치" 배너 탭\n\n' +
+                    '【방법 2 - 수동 설치】\n' +
+                    '1️⃣ 브라우저 메뉴 (⋮) 열기\n' +
+                    '2️⃣ "앱 설치" 또는\n' +
+                    '   "홈 화면에 추가" 선택\n' +
+                    '3️⃣ "설치" 탭\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n\n' +
+                    '✅ 완료! 앱 서랍에서\n' +
+                    '   "BTC 매매일지" 찾기\n\n' +
+                    '💡 네이티브 앱처럼 실행됩니다!\n' +
+                    '💡 오프라인에서도 작동합니다!';
+            } else {
+                instructions = '💻 PC 앱 설치 방법\n\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n' +
+                    '【Chrome 브라우저】\n' +
+                    '1️⃣ 주소창 오른쪽 끝에\n' +
+                    '   설치 아이콘 (⊕) 클릭\n' +
+                    '2️⃣ "설치" 버튼 클릭\n\n' +
+                    '【Edge 브라우저】\n' +
+                    '1️⃣ 주소창 오른쪽\n' +
+                    '   "앱 사용 가능" (↓) 클릭\n' +
+                    '2️⃣ "설치" 버튼 클릭\n' +
+                    '━━━━━━━━━━━━━━━━━━━━━\n\n' +
+                    '✅ 완료! 시작 메뉴 또는\n' +
+                    '   데스크톱에서 실행\n\n' +
+                    '💡 독립 창으로 실행됩니다!';
+            }
+            
+            alert(instructions);
+            
+            // Android Chrome에서 자동 설치 프롬프트 표시
+            if (deferredPrompt && isAndroid) {
+                setTimeout(() => {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('앱이 설치되었습니다');
+                            closeInstallBanner();
+                        }
+                        deferredPrompt = null;
+                    });
+                }, 500);
+            }
+        }
+
+        // 앱이 standalone 모드로 실행되는지 확인
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            console.log('앱 모드로 실행 중');
+        }
+
+        // 자동 백업 (로컬 스토리지에 백업 복사본 저장)
+        function autoBackup() {
+            if (!autoBackupEnabled) return;
+            const backupData = JSON.stringify(allTrades);
+            localStorage.setItem('bitcoinCalendar_autobackup', backupData);
+            const timestamp = new Date().toLocaleString('ko-KR');
+            localStorage.setItem('bitcoinCalendar_autobackup_time', timestamp);
+        }
+
+        // 자동 백업 복구
+        function restoreAutoBackup() {
+            const backup = localStorage.getItem('bitcoinCalendar_autobackup');
+            const backupTime = localStorage.getItem('bitcoinCalendar_autobackup_time');
+            
+            if (!backup) {
+                alert('자동 백업이 없습니다.');
+                return;
+            }
+
+            try {
+                const backupData = JSON.parse(backup);
+                
+                // 백업 데이터 유효성 검증
+                if (!validateBackupData(backupData)) {
+                    alert('❌ 자동 백업이 손상되었습니다.\n수동 백업 파일로 복구해주세요.');
+                    return;
+                }
+                
+                if (confirm(`마지막 자동 백업 시간: ${backupTime}\n\n이 백업으로 복구하시겠습니까?`)) {
+                    allTrades = backupData;
+                    saveData();
+                    renderYearSelector();
+                    renderCalendar();
+                    updateStats();
+                    alert('✅ 자동 백업으로 복구되었습니다!');
+                }
+            } catch (error) {
+                console.error('자동 백업 복구 오류:', error);
+                alert('❌ 자동 백업 복구에 실패했습니다.\n수동 백업 파일로 복구해주세요.');
+            }
+        }
+
+        function init() {
+            loadData();
+            
+            // 데이터 무결성 검증
+            if (!validateBackupData(allTrades)) {
+                console.warn('데이터 무결성 검증 실패, 자동 백업 확인 중...');
+                const backup = localStorage.getItem('bitcoinCalendar_autobackup');
+                if (backup) {
+                    try {
+                        const backupData = JSON.parse(backup);
+                        if (validateBackupData(backupData)) {
+                            allTrades = backupData;
+                            saveData();
+                            console.log('자동 백업에서 복구 완료');
+                        }
+                    } catch (e) {
+                        console.error('자동 백업도 손상됨:', e);
+                        allTrades = {};
+                    }
+                } else {
+                    allTrades = {};
+                }
+            }
+            
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+            setTodayInForm();
+            
+            // 정기적 자동 백업 (5분마다)
+            setInterval(() => {
+                if (Object.keys(allTrades).length > 0) {
+                    autoBackup();
+                }
+            }, 5 * 60 * 1000);
+        }
+
+        function loadData() {
+            const stored = localStorage.getItem('bitcoinCalendar');
+            if (stored) {
+                try {
+                    allTrades = JSON.parse(stored);
+                } catch (error) {
+                    console.error('데이터 로드 오류:', error);
+                    allTrades = {};
+                }
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('bitcoinCalendar', JSON.stringify(allTrades));
+            } catch (error) {
+                console.error('저장 오류:', error);
+                if (error.name === 'QuotaExceededError') {
+                    alert('⚠️ 저장 공간이 부족합니다!\n\n백업 파일을 다운로드하고 오래된 데이터를 삭제해주세요.');
+                } else {
+                    alert('⚠️ 데이터 저장 중 오류가 발생했습니다.\n지금 백업 파일을 다운로드하세요!');
+                }
+            }
+        }
+
+        function setTodayInForm() {
+            document.getElementById('addDate').value = new Date().toISOString().split('T')[0];
+        }
+
+        function renderYearSelector() {
+            const years = Object.keys(allTrades).map(y => parseInt(y));
+            if (!years.includes(currentYear)) {
+                years.push(currentYear);
+            }
+            years.sort((a, b) => b - a);
+
+            document.getElementById('yearSelector').innerHTML = years.map(year => `
+                <button class="year-btn ${year === currentYear ? 'active' : ''}" onclick="selectYear(${year})">
+                    ${year}년
+                </button>
+            `).join('');
+        }
+
+        function selectYear(year) {
+            currentYear = year;
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+        }
+
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+            renderYearSelector();
+            updateStats();
+        }
+
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+            renderYearSelector();
+            updateStats();
+        }
+
+        function renderCalendar() {
+            const monthNames = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+            document.getElementById('calendarTitle').textContent = `${currentYear}년 ${monthNames[currentMonth]}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const startDate = new Date(firstDay);
+            startDate.setDate(startDate.getDate() - firstDay.getDay());
+
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const today = new Date();
+            const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+            for (let i = 0; i < 42; i++) {
+                const date = new Date(startDate);
+                date.setDate(date.getDate() + i);
+                
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                const trade = getTradeByDate(dateStr);
+                
+                const isOtherMonth = date.getMonth() !== currentMonth;
+                const isToday = dateStr === todayStr;
+                
+                let classes = 'calendar-day';
+                if (isOtherMonth) classes += ' other-month';
+                if (isToday) classes += ' today';
+                if (trade) {
+                    classes += ' has-trade';
+                    classes += trade.profit >= 0 ? ' profit' : ' loss';
+                }
+
+                const div = document.createElement('div');
+                div.className = classes;
+                div.style.cursor = 'pointer';
+                div.onclick = () => trade ? openDetailModal(dateStr) : openAddModalWithDate(dateStr);
+                
+                let content = `<div class="day-number">${date.getDate()}</div>`;
+                
+                if (trade) {
+                    const profitUSD = trade.endSeed - trade.startSeed;
+                    const profitSign = profitUSD >= 0 ? '+' : '-';
+                    const arrow = trade.rate >= 0 ? '▲' : '▼';
+                    content += `
+                        <div class="day-indicator">${arrow} ${Math.abs(trade.rate).toFixed(1)}%</div>
+                        <div class="day-profit">(${profitSign}$ ${formatNumber(Math.abs(profitUSD).toFixed(2))})</div>
+                    `;
+                }
+                
+                div.innerHTML = content;
+                grid.appendChild(div);
+            }
+        }
+
+        function getTradeByDate(dateStr) {
+            const year = dateStr.split('-')[0];
+            if (!allTrades[year]) return null;
+            return allTrades[year].find(t => t.date === dateStr);
+        }
+
+        function updateStats() {
+            const yearTrades = allTrades[currentYear] || [];
+            const monthTrades = yearTrades.filter(t => {
+                const tradeDate = new Date(t.date);
+                return tradeDate.getMonth() === currentMonth;
+            });
+            
+            // 현재 총 시드 (가장 최근 거래의 마감 시드)
+            let currentSeedUSD = 0;
+            let currentSeedKRW = 0;
+            const lastTrade = getLastTrade();
+            if (lastTrade) {
+                currentSeedUSD = lastTrade.endSeed;
+                currentSeedKRW = lastTrade.totalSeed;
+            }
+            document.getElementById('currentSeed').textContent = formatCurrency(currentSeedKRW);
+            document.getElementById('currentSeedUSD').textContent = '($' + formatNumber(currentSeedUSD) + ')';
+            document.getElementById('currentSeed').className = 'stat-value neutral';
+            
+            // 매매 횟수
+            document.getElementById('totalTrades').textContent = yearTrades.length + '건';
+            document.getElementById('totalTrades').className = 'stat-value neutral';
+            document.getElementById('monthTrades').textContent = `(이번달 ${monthTrades.length}건)`;
+            
+            // 총 수익금
+            const totalProfit = yearTrades.reduce((sum, t) => sum + t.profit, 0);
+            document.getElementById('totalProfit').textContent = formatCurrency(totalProfit);
+            document.getElementById('totalProfit').className = 'stat-value' + (totalProfit < 0 ? ' negative' : '');
+            
+            // 총 수익금 달러
+            let totalProfitUSD = 0;
+            if (yearTrades.length > 0) {
+                const avgExchange = yearTrades.reduce((sum, t) => sum + t.exchange, 0) / yearTrades.length;
+                totalProfitUSD = totalProfit / avgExchange;
+            }
+            document.getElementById('totalProfitUSD').textContent = '($ ' + formatNumber(totalProfitUSD.toFixed(2)) + ')';
+            
+            // 승률 계산 (월별 기준)
+            const monthWins = monthTrades.filter(t => t.profit >= 0).length;
+            const monthLosses = monthTrades.filter(t => t.profit < 0).length;
+            const monthWinRate = monthTrades.length > 0 ? (monthWins / monthTrades.length * 100) : 0;
+            
+            // 승률 표시
+            document.getElementById('winRate').textContent = monthWinRate.toFixed(1) + '%';
+            
+            // 승률 색상: 50% 초과(녹색), 50% 정확(흰색), 50% 미만(빨간색)
+            if (monthWinRate > 50) {
+                document.getElementById('winRate').className = 'stat-value'; // 녹색
+            } else if (monthWinRate === 50) {
+                document.getElementById('winRate').className = 'stat-value neutral'; // 흰색
+            } else {
+                document.getElementById('winRate').className = 'stat-value negative'; // 빨간색
+            }
+            document.getElementById('winRateSub').textContent = `(${monthWins}승 ${monthLosses}패)`;
+        }
+
+        let selectedChartMonth = null; // 차트 필터용 월 변수
+
+        function showProfitRate() {
+            const yearTrades = allTrades[currentYear] || [];
+            const monthTrades = yearTrades.filter(t => {
+                const tradeDate = new Date(t.date);
+                return tradeDate.getMonth() === currentMonth;
+            });
+            
+            // 월 수익률 계산
+            let monthRate = 0;
+            if (monthTrades.length > 0) {
+                const sortedMonth = monthTrades.sort((a, b) => new Date(a.date) - new Date(b.date));
+                const firstTrade = sortedMonth[0];
+                const lastTrade = sortedMonth[sortedMonth.length - 1];
+                monthRate = ((lastTrade.endSeed - firstTrade.startSeed) / firstTrade.startSeed) * 100;
+            }
+            document.getElementById('modalMonthRate').textContent = (monthRate >= 0 ? '+' : '') + monthRate.toFixed(2) + '%';
+            document.getElementById('modalMonthRate').className = 'detail-value large' + (monthRate < 0 ? ' negative' : '');
+            
+            // 연 수익률 계산
+            let yearRate = 0;
+            if (yearTrades.length > 0) {
+                const sortedTrades = yearTrades.sort((a, b) => new Date(a.date) - new Date(b.date));
+                const firstTrade = sortedTrades[0];
+                const lastTrade = sortedTrades[sortedTrades.length - 1];
+                yearRate = ((lastTrade.endSeed - firstTrade.startSeed) / firstTrade.startSeed) * 100;
+            }
+            document.getElementById('modalYearRate').textContent = (yearRate >= 0 ? '+' : '') + yearRate.toFixed(2) + '%';
+            document.getElementById('modalYearRate').className = 'detail-value large' + (yearRate < 0 ? ' negative' : '');
+            
+            // 승률
+            const winTrades = yearTrades.filter(t => t.profit > 0).length;
+            const winRate = yearTrades.length > 0 ? (winTrades / yearTrades.length) * 100 : 0;
+            document.getElementById('modalWinRate').textContent = winRate.toFixed(1) + '%';
+            document.getElementById('modalWinRate').className = 'detail-value large' + (winRate >= 50 ? '' : ' negative');
+            
+            // 월 필터 버튼 생성
+            createMonthFilterButtons(yearTrades);
+            
+            // 차트 그리기 (초기값: 월별 전체)
+            chartViewMode = 'monthly';
+            selectedChartMonth = null;
+            drawMonthlyBarChart(yearTrades);
+            
+            document.getElementById('rateModal').style.display = 'block';
+        }
+
+        let chartViewMode = 'monthly'; // 'yearly' 또는 'monthly'
+
+        function createMonthFilterButtons(trades) {
+            const container = document.getElementById('monthFilterButtons');
+            container.innerHTML = '';
+            
+            if (trades.length === 0) return;
+            
+            // 거래가 있는 연도 추출
+            const years = [...new Set(trades.map(t => new Date(t.date).getFullYear()))].sort((a, b) => a - b);
+            
+            // 거래가 있는 월 추출
+            const months = [...new Set(trades.map(t => new Date(t.date).getMonth()))].sort((a, b) => a - b);
+            
+            // "연도별" 버튼 (여러 연도가 있을 때만 표시)
+            if (years.length > 1) {
+                const yearlyBtn = document.createElement('button');
+                yearlyBtn.className = 'month-filter-btn';
+                yearlyBtn.textContent = '📅 연도별';
+                yearlyBtn.onclick = () => switchToYearlyView(trades);
+                container.appendChild(yearlyBtn);
+            }
+            
+            // "월별" 버튼
+            const monthlyBtn = document.createElement('button');
+            monthlyBtn.className = 'month-filter-btn active';
+            monthlyBtn.textContent = '📊 월별';
+            monthlyBtn.onclick = () => switchToMonthlyView(null, trades);
+            container.appendChild(monthlyBtn);
+            
+            // 구분선
+            const separator = document.createElement('div');
+            separator.style.width = '1px';
+            separator.style.height = '20px';
+            separator.style.background = '#666';
+            separator.style.margin = '0 5px';
+            container.appendChild(separator);
+            
+            // 각 월 버튼
+            months.forEach(month => {
+                const btn = document.createElement('button');
+                btn.className = 'month-filter-btn month-detail-btn';
+                btn.textContent = (month + 1) + '월';
+                btn.onclick = () => filterChartByMonth(month, trades);
+                container.appendChild(btn);
+            });
+        }
+
+        function switchToYearlyView(allTrades) {
+            chartViewMode = 'yearly';
+            selectedChartMonth = null;
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.month-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === '📅 연도별') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            drawYearlyBarChart(allTrades);
+        }
+
+        function switchToMonthlyView(month, allTrades) {
+            chartViewMode = 'monthly';
+            selectedChartMonth = month;
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.month-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === '📊 월별') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            drawMonthlyBarChart(allTrades);
+        }
+
+        function filterChartByMonth(month, allTrades) {
+            chartViewMode = 'monthly';
+            selectedChartMonth = month;
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.month-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 특정 월의 일별 수익률
+            const filteredTrades = allTrades.filter(t => new Date(t.date).getMonth() === month);
+            drawBarChart(filteredTrades);
+        }
+
+        function drawYearlyBarChart(trades) {
+            const container = document.getElementById('rateChartContainer');
+            container.innerHTML = '';
+            
+            if (trades.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">거래 데이터가 없습니다</div>';
+                return;
+            }
+            
+            // 연도별로 거래 그룹화
+            const yearlyData = {};
+            trades.forEach(trade => {
+                const year = new Date(trade.date).getFullYear();
+                if (!yearlyData[year]) {
+                    yearlyData[year] = [];
+                }
+                yearlyData[year].push(trade);
+            });
+            
+            // 연도별 수익률 계산 (누적 방식)
+            const yearlyRates = [];
+            Object.keys(yearlyData).sort((a, b) => parseInt(a) - parseInt(b)).forEach(year => {
+                const yearTrades = yearlyData[year].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                // 해당 연도의 첫 거래 시작시드 → 마지막 거래 종료시드
+                const firstTrade = yearTrades[0];
+                const lastTrade = yearTrades[yearTrades.length - 1];
+                const yearRate = ((lastTrade.endSeed - firstTrade.startSeed) / firstTrade.startSeed) * 100;
+                
+                yearlyRates.push({
+                    year: parseInt(year),
+                    rate: yearRate,
+                    tradeCount: yearTrades.length
+                });
+            });
+            
+            // 최대 절대값 찾기
+            const maxAbsRate = Math.max(...yearlyRates.map(y => Math.abs(y.rate)));
+            
+            // 연도별 바 차트 생성
+            yearlyRates.forEach(data => {
+                const item = document.createElement('div');
+                item.className = 'rate-chart-item';
+                
+                // 연도
+                const yearDiv = document.createElement('div');
+                yearDiv.className = 'rate-chart-date';
+                yearDiv.textContent = `${data.year}년`;
+                
+                // 바 컨테이너
+                const barContainer = document.createElement('div');
+                barContainer.className = 'rate-chart-bar-container';
+                
+                // 바
+                const bar = document.createElement('div');
+                bar.className = 'rate-chart-bar ' + (data.rate >= 0 ? 'positive' : 'negative');
+                const barWidth = maxAbsRate > 0 ? (Math.abs(data.rate) / maxAbsRate) * 100 : 0;
+                bar.style.width = barWidth + '%';
+                
+                barContainer.appendChild(bar);
+                
+                // 수치
+                const valueDiv = document.createElement('div');
+                valueDiv.className = 'rate-chart-value ' + (data.rate >= 0 ? 'positive' : 'negative');
+                valueDiv.textContent = (data.rate >= 0 ? '+' : '') + data.rate.toFixed(2) + '%';
+                
+                item.appendChild(yearDiv);
+                item.appendChild(barContainer);
+                item.appendChild(valueDiv);
+                container.appendChild(item);
+            });
+        }
+
+        function drawMonthlyBarChart(trades) {
+            const container = document.getElementById('rateChartContainer');
+            container.innerHTML = '';
+            
+            if (trades.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">거래 데이터가 없습니다</div>';
+                return;
+            }
+            
+            // 월별로 거래 그룹화
+            const monthlyData = {};
+            trades.forEach(trade => {
+                const month = new Date(trade.date).getMonth();
+                if (!monthlyData[month]) {
+                    monthlyData[month] = [];
+                }
+                monthlyData[month].push(trade);
+            });
+            
+            // 월별 수익률 계산 (누적 방식)
+            const monthlyRates = [];
+            Object.keys(monthlyData).sort((a, b) => parseInt(a) - parseInt(b)).forEach(month => {
+                const monthTrades = monthlyData[month].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                // 해당 월의 첫 거래 시작시드 → 마지막 거래 종료시드
+                const firstTrade = monthTrades[0];
+                const lastTrade = monthTrades[monthTrades.length - 1];
+                const monthRate = ((lastTrade.endSeed - firstTrade.startSeed) / firstTrade.startSeed) * 100;
+                
+                monthlyRates.push({
+                    month: parseInt(month),
+                    rate: monthRate,
+                    tradeCount: monthTrades.length
+                });
+            });
+            
+            // 최대 절대값 찾기
+            const maxAbsRate = Math.max(...monthlyRates.map(m => Math.abs(m.rate)));
+            
+            // 월별 바 차트 생성
+            monthlyRates.forEach(data => {
+                const item = document.createElement('div');
+                item.className = 'rate-chart-item';
+                
+                // 월
+                const monthDiv = document.createElement('div');
+                monthDiv.className = 'rate-chart-date';
+                monthDiv.textContent = `${data.month + 1}월`;
+                
+                // 바 컨테이너
+                const barContainer = document.createElement('div');
+                barContainer.className = 'rate-chart-bar-container';
+                
+                // 바
+                const bar = document.createElement('div');
+                bar.className = 'rate-chart-bar ' + (data.rate >= 0 ? 'positive' : 'negative');
+                const barWidth = maxAbsRate > 0 ? (Math.abs(data.rate) / maxAbsRate) * 100 : 0;
+                bar.style.width = barWidth + '%';
+                
+                barContainer.appendChild(bar);
+                
+                // 수치
+                const valueDiv = document.createElement('div');
+                valueDiv.className = 'rate-chart-value ' + (data.rate >= 0 ? 'positive' : 'negative');
+                valueDiv.textContent = (data.rate >= 0 ? '+' : '') + data.rate.toFixed(2) + '%';
+                
+                item.appendChild(monthDiv);
+                item.appendChild(barContainer);
+                item.appendChild(valueDiv);
+                container.appendChild(item);
+            });
+        }
+
+        function drawBarChart(trades) {
+            const container = document.getElementById('rateChartContainer');
+            container.innerHTML = '';
+            
+            if (trades.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">거래 데이터가 없습니다</div>';
+                return;
+            }
+            
+            // 날짜순 정렬
+            const sortedTrades = [...trades].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            // 최대 절대값 찾기 (스케일링용)
+            const maxAbsRate = Math.max(...sortedTrades.map(t => Math.abs(t.rate)));
+            
+            sortedTrades.forEach(trade => {
+                const item = document.createElement('div');
+                item.className = 'rate-chart-item';
+                
+                // 날짜
+                const dateDiv = document.createElement('div');
+                dateDiv.className = 'rate-chart-date';
+                const date = new Date(trade.date);
+                dateDiv.textContent = `${date.getMonth() + 1}/${date.getDate()}`;
+                
+                // 바 컨테이너
+                const barContainer = document.createElement('div');
+                barContainer.className = 'rate-chart-bar-container';
+                
+                // 바
+                const bar = document.createElement('div');
+                bar.className = 'rate-chart-bar ' + (trade.rate >= 0 ? 'positive' : 'negative');
+                const barWidth = maxAbsRate > 0 ? (Math.abs(trade.rate) / maxAbsRate) * 100 : 0;
+                bar.style.width = barWidth + '%';
+                
+                barContainer.appendChild(bar);
+                
+                // 수치
+                const valueDiv = document.createElement('div');
+                valueDiv.className = 'rate-chart-value ' + (trade.rate >= 0 ? 'positive' : 'negative');
+                valueDiv.textContent = (trade.rate >= 0 ? '+' : '') + trade.rate.toFixed(2) + '%';
+                
+                item.appendChild(dateDiv);
+                item.appendChild(barContainer);
+                item.appendChild(valueDiv);
+                container.appendChild(item);
+            });
+        }
+
+        function drawLineChart(trades) {
+            // 이 함수는 더 이상 사용되지 않습니다 (바 차트로 대체됨)
+        }
+
+        function closeRateModal() {
+            document.getElementById('rateModal').style.display = 'none';
+        }
+
+        function formatNumber(num) {
+            if (typeof num === 'string') {
+                num = parseFloat(num);
+            }
+            return new Intl.NumberFormat('ko-KR', { 
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2 
+            }).format(num);
+        }
+
+        function formatCurrency(num) {
+            return '₩' + formatNumber(Math.round(num));
+        }
+
+        function openAddModal(dateStr = null) {
+            const lastTrade = getLastTrade();
+            if (lastTrade) {
+                document.getElementById('addStartSeed').value = lastTrade.endSeed;
+            }
+            if (dateStr) {
+                document.getElementById('addDate').value = dateStr;
+            }
+            document.getElementById('addModal').style.display = 'block';
+        }
+
+        function openAddModalWithDate(dateStr) {
+            openAddModal(dateStr);
+        }
+
+        function getLastTrade() {
+            let allTradesArray = [];
+            for (let year in allTrades) {
+                allTradesArray = allTradesArray.concat(allTrades[year]);
+            }
+            if (allTradesArray.length === 0) return null;
+            
+            allTradesArray.sort((a, b) => new Date(b.date) - new Date(a.date));
+            return allTradesArray[0];
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('addForm').reset();
+            setTodayInForm();
+        }
+
+        function openDetailModal(dateStr) {
+            const trade = getTradeByDate(dateStr);
+            if (!trade) return;
+
+            selectedTradeId = trade.id;
+            
+            document.getElementById('detailDate').textContent = dateStr;
+            document.getElementById('detailStartSeed').textContent = '$' + formatNumber(trade.startSeed);
+            document.getElementById('detailEndSeed').textContent = '$' + formatNumber(trade.endSeed);
+            document.getElementById('detailTotalSeed').textContent = formatCurrency(trade.totalSeed);
+            document.getElementById('detailExchange').textContent = '₩' + formatNumber(trade.exchange);
+            document.getElementById('detailProfit').textContent = formatCurrency(trade.profit);
+            document.getElementById('detailProfit').className = 'detail-value large' + (trade.profit < 0 ? ' negative' : '');
+            document.getElementById('detailRate').textContent = (trade.rate >= 0 ? '+' : '') + trade.rate.toFixed(2) + '%';
+            document.getElementById('detailRate').className = 'detail-value large' + (trade.rate < 0 ? ' negative' : '');
+            
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').style.display = 'none';
+            selectedTradeId = null;
+        }
+
+        function deleteCurrentTrade() {
+            if (!selectedTradeId || !confirm('이 거래를 삭제하시겠습니까?')) return;
+
+            for (let year in allTrades) {
+                allTrades[year] = allTrades[year].filter(t => t.id !== selectedTradeId);
+                if (allTrades[year].length === 0) {
+                    delete allTrades[year];
+                }
+            }
+
+            saveData();
+            autoBackup();
+            closeDetailModal();
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+        }
+
+        function editCurrentTrade() {
+            if (!selectedTradeId) return;
+
+            // 현재 거래 정보 가져오기
+            let currentTrade = null;
+            for (let year in allTrades) {
+                const found = allTrades[year].find(t => t.id === selectedTradeId);
+                if (found) {
+                    currentTrade = found;
+                    break;
+                }
+            }
+
+            if (!currentTrade) return;
+
+            // 입력 폼에 현재 값 채우기
+            document.getElementById('addDate').value = currentTrade.date;
+            document.getElementById('addStartSeed').value = currentTrade.startSeed;
+            document.getElementById('addEndSeed').value = currentTrade.endSeed;
+            document.getElementById('addExchange').value = currentTrade.exchange;
+
+            // 상세 모달 닫고 추가 모달 열기
+            closeDetailModal();
+            document.getElementById('addModal').style.display = 'block';
+
+            // 기존 거래 삭제 (새로 추가될 것이므로)
+            for (let year in allTrades) {
+                allTrades[year] = allTrades[year].filter(t => t.id !== selectedTradeId);
+                if (allTrades[year].length === 0) {
+                    delete allTrades[year];
+                }
+            }
+            saveData();
+        }
+
+        // 백업 기능
+        function backupData() {
+            if (Object.keys(allTrades).length === 0) {
+                alert('백업할 데이터가 없습니다.');
+                return;
+            }
+
+            // 백업 데이터에 메타정보 추가
+            const backupObject = {
+                version: '1.0',
+                appName: 'Bitcoin Trade Calendar',
+                backupDate: new Date().toISOString(),
+                tradeCount: Object.values(allTrades).reduce((sum, arr) => sum + arr.length, 0),
+                data: allTrades
+            };
+
+            const dataStr = JSON.stringify(backupObject, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            const date = new Date().toISOString().split('T')[0];
+            const time = new Date().toTimeString().split(' ')[0].replace(/:/g, '');
+            link.download = `bitcoin_backup_${date}_${time}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            // 백업 완료 메시지
+            alert(`✅ 백업 완료!\n\n거래 수: ${backupObject.tradeCount}건\n파일명: bitcoin_backup_${date}_${time}.json\n위치: 다운로드 폴더\n\n💡 중요: 정기적으로 백업하세요!`);
+        }
+
+        // 복구 기능 (데이터 유효성 검증 강화)
+        function restoreData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const parsed = JSON.parse(event.target.result);
+                        let data;
+                        let backupInfo = '';
+                        
+                        // 새 형식 (메타데이터 포함) vs 구 형식 (데이터만) 구분
+                        if (parsed.version && parsed.data) {
+                            // 새 형식
+                            data = parsed.data;
+                            const backupDate = new Date(parsed.backupDate).toLocaleString('ko-KR');
+                            backupInfo = `\n\n백업 정보:\n- 날짜: ${backupDate}\n- 거래 수: ${parsed.tradeCount}건`;
+                        } else {
+                            // 구 형식 (하위 호환성)
+                            data = parsed;
+                        }
+                        
+                        // 데이터 유효성 검증
+                        if (!validateBackupData(data)) {
+                            alert('❌ 복구 실패\n\n올바른 형식의 백업 파일이 아닙니다.\n파일이 손상되었거나 다른 앱의 백업 파일일 수 있습니다.');
+                            return;
+                        }
+                        
+                        // 기존 데이터 확인
+                        const hasExistingData = Object.keys(allTrades).length > 0;
+                        
+                        if (hasExistingData) {
+                            // 병합 또는 교체 선택
+                            const choice = confirm(`기존 데이터가 있습니다.${backupInfo}\n\n확인: 기존 데이터와 병합\n취소: 기존 데이터 삭제 후 복구`);
+                            
+                            if (choice) {
+                                // 병합 모드
+                                mergeBackupData(data);
+                                alert('✅ 병합 완료!\n\n백업 데이터가 기존 데이터와 병합되었습니다.\n중복된 날짜의 거래는 백업 파일로 덮어씌워졌습니다.');
+                            } else {
+                                // 교체 모드
+                                if (confirm('⚠️ 경고: 기존 데이터가 모두 삭제됩니다.\n정말로 진행하시겠습니까?')) {
+                                    allTrades = data;
+                                    saveData();
+                                    autoBackup();
+                                    renderYearSelector();
+                                    renderCalendar();
+                                    updateStats();
+                                    alert('✅ 복구 완료!\n\n데이터가 성공적으로 복원되었습니다.');
+                                }
+                            }
+                        } else {
+                            // 기존 데이터 없음 - 바로 복구
+                            allTrades = data;
+                            saveData();
+                            autoBackup();
+                            renderYearSelector();
+                            renderCalendar();
+                            updateStats();
+                            alert(`✅ 복구 완료!${backupInfo}\n\n데이터가 성공적으로 복원되었습니다.`);
+                        }
+                        
+                    } catch (error) {
+                        console.error('복구 오류:', error);
+                        alert('❌ 복구 실패\n\n파일을 읽을 수 없습니다.\n' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            
+            // 파일 선택 안내
+            alert('📂 백업 파일 선택\n\n다운로드 폴더에서 bitcoin_backup_*.json 파일을 선택하세요.\n\n💡 팁: 파일 이름에 날짜가 포함되어 있습니다.');
+            input.click();
+        }
+
+        // 백업 데이터 유효성 검증
+        function validateBackupData(data) {
+            // 객체 형식 확인
+            if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+                return false;
+            }
+            
+            // 각 연도 데이터 검증
+            for (let year in data) {
+                // 연도가 숫자인지 확인
+                if (isNaN(parseInt(year))) {
+                    return false;
+                }
+                
+                // 배열인지 확인
+                if (!Array.isArray(data[year])) {
+                    return false;
+                }
+                
+                // 각 거래 데이터 검증
+                for (let trade of data[year]) {
+                    if (!trade.id || !trade.date || 
+                        trade.startSeed === undefined || trade.endSeed === undefined ||
+                        trade.profit === undefined || trade.rate === undefined ||
+                        trade.exchange === undefined || trade.totalSeed === undefined) {
+                        return false;
+                    }
+                }
+            }
+            
+            return true;
+        }
+
+        // 백업 데이터 병합
+        function mergeBackupData(backupData) {
+            for (let year in backupData) {
+                if (!allTrades[year]) {
+                    allTrades[year] = [];
+                }
+                
+                // 백업 데이터의 각 거래 병합
+                backupData[year].forEach(backupTrade => {
+                    // 같은 날짜의 거래가 있는지 확인
+                    const existingIndex = allTrades[year].findIndex(t => t.date === backupTrade.date);
+                    
+                    if (existingIndex >= 0) {
+                        // 기존 거래 덮어쓰기
+                        allTrades[year][existingIndex] = backupTrade;
+                    } else {
+                        // 새 거래 추가
+                        allTrades[year].push(backupTrade);
+                    }
+                });
+                
+                // 날짜순 정렬
+                allTrades[year].sort((a, b) => new Date(a.date) - new Date(b.date));
+            }
+            
+            saveData();
+            autoBackup();
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+        }
+
+        // 초기화 기능
+        function resetAllData() {
+            const tradeCount = Object.values(allTrades).reduce((sum, arr) => sum + arr.length, 0);
+            
+            if (tradeCount === 0) {
+                alert('초기화할 데이터가 없습니다.');
+                return;
+            }
+            
+            // 1단계: 백업 권장
+            if (!confirm(`⚠️ 초기화 전 백업 권장\n\n현재 ${tradeCount}건의 거래 데이터가 있습니다.\n\n백업을 먼저 하시겠습니까?\n(백업하지 않고 초기화하려면 취소를 누르세요)`)) {
+                // 백업 안 함 - 2단계로 진행
+                if (confirm(`⚠️ 최종 경고: 백업 없이 삭제\n\n백업 없이 ${tradeCount}건의 데이터를 삭제하시겠습니까?\n\n이 작업은 되돌릴 수 없습니다!`)) {
+                    if (confirm('정말 정말로 삭제하시겠습니까?\n마지막 확인입니다!')) {
+                        performReset();
+                    }
+                }
+            } else {
+                // 백업 실행
+                backupData();
+                
+                // 백업 후 초기화 진행 여부 확인
+                setTimeout(() => {
+                    if (confirm('백업이 완료되었습니다.\n\n이제 데이터를 초기화하시겠습니까?')) {
+                        if (confirm('정말로 모든 데이터를 삭제하시겠습니까?')) {
+                            performReset();
+                        }
+                    }
+                }, 500);
+            }
+        }
+
+        function performReset() {
+            // 자동 백업도 유지 (복구 가능하도록)
+            const currentAutoBackup = localStorage.getItem('bitcoinCalendar_autobackup');
+            const currentAutoBackupTime = localStorage.getItem('bitcoinCalendar_autobackup_time');
+            
+            allTrades = {};
+            saveData();
+            
+            // 자동 백업 복원 (마지막 안전장치)
+            if (currentAutoBackup) {
+                localStorage.setItem('bitcoinCalendar_autobackup', currentAutoBackup);
+                localStorage.setItem('bitcoinCalendar_autobackup_time', currentAutoBackupTime);
+            }
+            
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+            
+            alert('✅ 초기화 완료\n\n모든 데이터가 삭제되었습니다.\n\n💡 자동 백업은 보존되어 있습니다.\n필요시 "자동백업 복구" 버튼으로 복구할 수 있습니다.');
+        }
+
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const date = document.getElementById('addDate').value;
+            const startSeed = parseFloat(document.getElementById('addStartSeed').value);
+            const endSeed = parseFloat(document.getElementById('addEndSeed').value);
+            const exchange = parseFloat(document.getElementById('addExchange').value);
+
+            const profitUSD = endSeed - startSeed;
+            const profit = profitUSD * exchange;
+            const rate = (profitUSD / startSeed) * 100;
+            const totalSeed = endSeed * exchange;
+
+            const trade = {
+                id: Date.now(),
+                date,
+                startSeed,
+                endSeed,
+                totalSeed,
+                profit,
+                rate,
+                exchange
+            };
+
+            const year = date.split('-')[0];
+            if (!allTrades[year]) {
+                allTrades[year] = [];
+            }
+
+            allTrades[year] = allTrades[year].filter(t => t.date !== date);
+            allTrades[year].push(trade);
+            allTrades[year].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            saveData();
+            autoBackup();
+            closeAddModal();
+            renderYearSelector();
+            renderCalendar();
+            updateStats();
+        });
+
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                closeAddModal();
+                closeDetailModal();
+                closeRateModal();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
